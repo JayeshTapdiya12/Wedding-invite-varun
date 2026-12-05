@@ -1,0 +1,66 @@
+/* =========================================================
+   PALETTE MAP — which colour goes where (loads last, so it wins)
+   Hero / intro ........ champagne ivory, dusty-rose headings, charcoal text
+   Story & video ....... blush tint with white cards
+   Celebrations ........ rose-mauve with champagne text and translucent cards
+   Footer .............. deep rosewood with champagne text, blush buttons
+   ========================================================= */
+:root { --sage: #C9A3AA; }
+
+/* ---- Hero: light champagne ---- */
+.hero { background: var(--ivory); color: var(--charcoal); }
+.hero__panel { background: var(--ivory); }
+.hero__panel::after { border-color: rgba(var(--gold-rgb), .6); }
+.hero__bless { color: var(--gold-deep); }
+.hero__invite { color: var(--charcoal); }
+.hero__name, .hero__date { color: var(--forest); }
+.hero__amp { color: var(--gold); }
+.hero__place { color: var(--muted); }
+.hero__place svg { color: var(--gold-deep); }
+.hero__after p { color: var(--charcoal); }
+.hero__after .hero__thanks, .hero__today { color: var(--forest); }
+.hero__scroll { color: var(--forest); }
+
+/* ---- Story, films, gallery-type sections: blush with white cards ---- */
+.stories, .quiz, .booth, .guide, .thanks, .films { background: var(--blush); }
+.films::before { display: none; }
+.films__thumb { background: var(--white); color: var(--charcoal); border-color: rgba(var(--gold-rgb), .6); }
+.films__thumb:hover, .films__thumb.is-active { background: var(--white); color: var(--forest); border-color: var(--forest); }
+.films__thumb small { color: var(--gold-deep); }
+.films__caption { color: var(--charcoal); }
+.venue { background: var(--sand); }
+.capsule, .wardrobe, .album, .tiles, .invite { background: var(--sand); }
+.album--prominent { background: var(--forest); }
+
+/* ---- Celebrations (page and home preview): rose-mauve, champagne text, translucent cards ---- */
+.events, .glance {
+  --on-dark: #FAF3EB;
+  --forest: #FAF3EB; --forest-rgb: 250, 243, 235;
+  --gold-deep: #EBC3CA; --muted: rgba(250, 243, 235, .8); --charcoal: #FAF3EB;
+  --ivory: var(--forest-deep); --white: rgba(250, 243, 235, .1);
+  background: var(--forest-deep); color: #FAF3EB;
+}
+.events .section-head .h2, .glance .section-head .h2 { color: #FAF3EB; }
+.events .eyebrow, .glance .eyebrow { color: #EBC3CA; }
+.events .lead, .glance .lead { color: rgba(250, 243, 235, .85); }
+.events .ev__time { background: #FAF3EB; color: #6B2D42; }
+.events .ev__art { background: #FAF3EB; }
+.events .ev__title, .events .day__hindi, .glance .gday__head { color: #FAF3EB; }
+.events .ev__node { background: #6B2D42; }
+.events .btn, .glance .btn { color: #FAF3EB; border-color: rgba(250, 243, 235, .6); }
+.events .btn:hover, .glance .btn:hover { background: #FAF3EB; color: #6B2D42; border-color: #FAF3EB; }
+.events .btn--solid, .glance .btn--solid { background: #FAF3EB; color: #6B2D42; border-color: #FAF3EB; }
+.events .live { --forest: #3E1F2E; --ivory: #FAF3EB; --gold: #E7B9C0; --gold-rgb: 231, 185, 192; }
+.glance .gday { background: rgba(250, 243, 235, .1); outline-color: rgba(250, 243, 235, .45); }
+.glance .gday li { border-top-color: rgba(250, 243, 235, .25); }
+.events .ev .cal a, .events .ev .cal button { color: #FAF3EB; }
+
+/* ---- Footer: deep rosewood, champagne text ---- */
+.footer { background: var(--ink); color: #FAF3EB; }
+.footer__tag { color: #E7B9C0; }
+.footer__top { color: #FAF3EB; border: 1px solid rgba(250, 243, 235, .35); border-radius: 999px; padding: 10px 20px; margin-top: 14px; }
+.footer__top:hover { background: var(--blush); color: var(--ink); border-color: var(--blush); }
+
+/* ---- Small labels on the rose-mauve bands: lighter so they stay readable ---- */
+.cr .eyebrow, .ps .eyebrow, .countdown .eyebrow, .gallery .eyebrow, .ps__eyebrow, .countdown__lab, .ring__lab, .ring__label { color: #EBC3CA; }
+.countdown .ring__cap, .countdown [class*="ring__l"] { color: #EBC3CA; }
