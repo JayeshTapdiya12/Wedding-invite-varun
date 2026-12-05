@@ -187,7 +187,7 @@ Song requests, capsule notes and link-open pings go to the **same web app as the
 ## v11.2 — rose palette live, lighter animations, Hindi everywhere
 - **Palette**: Dusty Rose & Champagne is now the default (`src/styles/palette.css` maps colours to sections: champagne hero, blush story and film sections, rose-mauve celebrations, rosewood footer). The other four themes stay in the palette button.
 - **Celebration cards**: couple photos removed. The invitation's own artwork stays; set `showEventArt = false` in `src/data/eventsData.js` for a text-only timeline.
-- **"Everything You Need"** tiles use Unsplash photos (links in `src/data/pagesData.js`; if one fails to load the tile shows a plain rose panel).
+- **"Everything You Need"** tiles use Unsplash photos (links in `src/data/pagesData.js`); if one fails, the Indian-motif illustration shows through. Add `public/tiles/<page>.jpg` to override a tile photo.
 - **Speed**: no scroll-linked animation any more (couple portraits and photo grid play once when they appear), no particle canvases on phones, one light scroll listener for the progress bar, lazy image loading.
 - **Hindi**: dates and times follow the language by rule; headings, labels and screen-reader texts are translated.
 - **Name**: "Sourabh" everywhere. (The printed invitation images still show the old spelling; replace those images if needed.)

@@ -18,7 +18,22 @@ export default function PageTiles() {
             <Reveal as="li" key={p.path} delay={(i % 3) * 0.08} y={40}>
               <Link to={p.path} className="tile">
                 <TileArt slug={p.path.slice(1)} />
-                <img src={`/tiles/${p.path.slice(1)}.jpg`} alt="" loading="lazy" decoding="async" onError={(e) => { e.currentTarget.style.display = "none"; }} />
+                <img
+                  src={`/tiles/${p.path.slice(1)}.jpg`}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  style={{ objectPosition: p.pos }}
+                  onError={(e) => {
+                    const image = e.currentTarget;
+                    if (p.photo && image.dataset.fallback !== "true") {
+                      image.dataset.fallback = "true";
+                      image.src = p.photo;
+                    } else {
+                      image.style.display = "none";
+                    }
+                  }}
+                />
                 <span className="tile__shade" aria-hidden="true" />
                 <span className="tile__txt"><strong>{t(p.label)}</strong><small>{t(p.blurb)}</small></span>
               </Link>
