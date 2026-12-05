@@ -1,0 +1,23 @@
+/* The one colour theme: Rose & Champagne.
+   Dusty rose #B5646F, deep plum #3E1F2E, champagne #F3E6D3, rose gold #C98F7E. */
+:root {
+  --forest: #6B2D42;
+  --forest-deep: #3E1F2E;
+  --maroon-hero: #4A2236;
+  --maroon-hero-2: #7A3A52;
+  --ink: #2A1220;
+  --ivory: #FBF5EE;
+  --sand: #F3E6D3;
+  --blush: #F2DCD8;
+  --white: #FFFBF7;
+  --charcoal: #2E2428;
+  --gold: #C98F7E;
+  --gold-deep: #8A4B3B;
+  --muted: #62525A;
+  --rose: #B5646F;
+  --forest-rgb: 107, 45, 66;
+  --forest-deep-rgb: 62, 31, 46;
+  --ink-rgb: 42, 18, 32;
+  --gold-rgb: 201, 143, 126;
+  --ivory-rgb: 251, 245, 238;
+}
