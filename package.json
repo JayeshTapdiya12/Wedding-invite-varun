@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "links": "node scripts/make-links.mjs",
     "qr": "node scripts/make-qr.mjs",
+    "reminders": "node scripts/make-reminders.mjs",
     "i18n": "node scripts/i18n-audit.mjs"
   },
   "dependencies": {
