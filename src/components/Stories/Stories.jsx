@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 import { weddingData as d } from "../../data/weddingData";
@@ -71,7 +72,7 @@ function Viewer({ stories, start, onClose, seen }) {
 
   return (
     <motion.div className="st" role="dialog" aria-modal="true" aria-label={t(story.title)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
-      <img className="st__backdrop" src={slide.thumb} alt="" aria-hidden="true" />
+      <img className="st__backdrop" src={slide.thumb} alt="" aria-hidden="true" decoding="async" />
       <motion.div
         className="st__phone"
         drag="y"
@@ -97,8 +98,9 @@ function Viewer({ stories, start, onClose, seen }) {
           <button ref={closeRef} type="button" className="st__close" onClick={onClose} aria-label={t("Close")}><X size={22} strokeWidth={1.6} /></button>
         </header>
 
+        <img className="st__fill" src={slide.thumb} alt="" aria-hidden="true" decoding="async" />
         <AnimatePresence mode="popLayout" initial={false}>
-          <motion.img key={slide.id} className="st__img" src={slide.src} alt={t(slide.caption)} draggable="false"
+          <motion.img key={slide.id} className="st__img" src={slide.src} alt={t(slide.caption)} draggable="false" onLoad={(e) => e.currentTarget.classList.toggle("is-wide", e.currentTarget.naturalWidth > e.currentTarget.naturalHeight * 0.9)}
             initial={{ opacity: 0, scale: 1.04 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.5, ease: EASE }} />
         </AnimatePresence>
         <div className="st__shade" aria-hidden="true" />
@@ -137,7 +139,7 @@ export default function Stories() {
           ))}
         </Reveal>
       </div>
-      <AnimatePresence>{open >= 0 && <Viewer key="viewer" stories={stories} start={open} onClose={close} seen={markSeen} />}</AnimatePresence>
+      {createPortal(<AnimatePresence>{open >= 0 && <Viewer key="viewer" stories={stories} start={open} onClose={close} seen={markSeen} />}</AnimatePresence>, document.body)}
     </section>
   );
 }

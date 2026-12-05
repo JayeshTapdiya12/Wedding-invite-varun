@@ -1,12 +1,21 @@
-.ps { position: relative; background: var(--forest-deep); }
-.ps__stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; }
-.ps__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; will-change: transform, opacity; }
-.ps__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(43, 9, 13, .35), transparent 35%, rgba(43, 9, 13, .8)); }
-.ps__cap { position: absolute; left: var(--gutter); right: var(--gutter); bottom: clamp(28px, 6vw, 70px); color: var(--ivory); display: grid; gap: 6px; }
-.ps__cap .eyebrow { color: var(--gold); }
-.ps__line { font-family: var(--serif); font-style: italic; font-size: clamp(2rem, 6vw, 4.2rem); line-height: 1.1; }
-.ps__count { font-size: .78rem; letter-spacing: .25em; color: rgba(248, 244, 236, .75); }
+/* Moments Together: a pinned scene. The stage sits below the top bar so nothing is hidden behind it. */
+.ps { position: relative; background: var(--ink); color: var(--ivory); }
+.ps__stage { position: sticky; top: var(--nav-h, 64px); height: calc(100vh - var(--nav-h, 64px)); height: calc(100svh - var(--nav-h, 64px)); overflow: hidden; background: var(--ink); }
+.ps__slide { position: absolute; inset: 0; display: grid; place-items: center; }
+.ps__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(26px) brightness(.5); transform: scale(1.15); }
+.ps__img { --pad-b: clamp(104px, 17vh, 150px); position: absolute; left: 0; right: 0; top: 8px; width: 100%; max-width: none; height: calc(100% - 8px - var(--pad-b)); object-fit: contain; object-position: center; display: block; }
+.ps__shade { position: absolute; inset: auto 0 0 0; height: 38%; background: linear-gradient(to top, rgba(var(--ink-rgb), .88), transparent); pointer-events: none; }
+.ps__cap { position: absolute; left: clamp(18px, 5vw, 64px); right: clamp(18px, 5vw, 64px); bottom: clamp(18px, 4vh, 40px); display: grid; gap: 4px; }
+.ps__cap .eyebrow { color: #EBC3CA; margin: 0; }
+.ps__line { margin: 0; font-family: var(--serif); font-style: italic; font-size: clamp(1.5rem, 5vw, 2.6rem); color: var(--ivory); }
+.ps__count { font-size: .72rem; letter-spacing: .22em; color: rgba(var(--ivory-rgb), .7); }
 .ps__bar { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--gold); }
-.ps--static { padding-block: 64px; background: var(--forest-deep); color: var(--ivory); }
-.ps__grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-.ps__grid figcaption { margin-top: 8px; font-family: var(--serif); font-style: italic; font-size: 1.2rem; color: var(--gold); }
+
+/* Reduced-motion fallback: a plain grid, every photo in a full frame */
+.ps--static { padding-block: clamp(56px, 9vw, 110px); }
+.ps__grid { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ps__grid figure { margin: 0; min-width: 0; }
+.ps__frame { aspect-ratio: 4 / 5; background: rgba(var(--ivory-rgb), .08); border: 1px solid rgba(var(--gold-rgb), .5); display: grid; place-items: center; overflow: hidden; }
+.ps__frame img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+.ps__grid figcaption { margin-top: 8px; font-family: var(--serif); font-style: italic; color: #EBC3CA; }
+@media (min-width: 900px) { .ps__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; } }

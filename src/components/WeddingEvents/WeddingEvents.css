@@ -1,6 +1,5 @@
 /* Celebrations: a golden timeline per day, the invitation's own artwork beside each event */
 .events { background: var(--ivory); overflow: clip; }
-.events__only { margin-top: 8px; font-style: italic; color: var(--gold-deep); }
 .events__cal { display: flex; justify-content: center; margin-bottom: clamp(24px, 4vw, 48px); }
 .events__day { margin-top: clamp(24px, 5vw, 64px); }
 
@@ -17,9 +16,9 @@
 .ev { position: relative; display: grid; gap: 20px; padding-left: 44px; }
 .ev__node { position: absolute; left: 14px; top: 8px; translate: -50% 0; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: var(--ivory); border: 1px solid var(--gold); }
 .ev__node i { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); animation: evPulse 3s ease-in-out infinite; }
-@keyframes evPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(197, 160, 89, .55); } 50% { box-shadow: 0 0 0 8px rgba(197, 160, 89, 0); } }
+@keyframes evPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(var(--gold-rgb), .55); } 50% { box-shadow: 0 0 0 8px rgba(var(--gold-rgb), 0); } }
 
-.ev__art { position: relative; overflow: hidden; background: #FBF3E4; outline: 1px solid rgba(197, 160, 89, .7); outline-offset: -8px; box-shadow: 0 18px 40px rgba(43, 9, 13, .12); }
+.ev__art { position: relative; overflow: hidden; background: #FBF3E4; outline: 1px solid rgba(var(--gold-rgb), .7); outline-offset: -8px; box-shadow: 0 18px 40px rgba(var(--forest-deep-rgb), .12); }
 .ev__art img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; animation: evZoom 14s ease-in-out infinite alternate; }
 @keyframes evZoom { from { transform: scale(1); } to { transform: scale(1.07); } }
 
@@ -61,3 +60,4 @@
   .ev--noart .ev__host { border: 0; padding: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .ev__art img, .ev__node i { animation: none; } }
+

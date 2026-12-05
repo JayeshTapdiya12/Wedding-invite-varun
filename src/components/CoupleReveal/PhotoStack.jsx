@@ -1,21 +1,24 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { useState } from "react";
 import { extrasData } from "../../data/extrasData";
 import { useLang } from "../../i18n/LangContext";
 import "./PhotoStack.css";
 
-function Slide({ photo, i, n, p }) {
+// Each photo is shown WHOLE (object-fit: contain) on a soft blurred copy of itself, so no side is ever cut off.
+function Slide({ photo, i, n, p, caption }) {
   const a = i / n, b = (i + 1) / n;
-  // each photo fades in over the first part of its slice and out at the end (the last stays)
+  // each photo fades in over the first part of its slice (the first one is always there)
   const opacity = useTransform(p, i === 0 ? [0, 1] : [a - 0.06, a], i === 0 ? [1, 1] : [0, 1]);
-  const scale = useTransform(p, [a, b], [1.12, 1]);
+  const scale = useTransform(p, [a, b], [0.97, 1]);
   return (
-    <motion.img className="ps__img" src={photo.src} alt={photo.caption} loading="lazy" decoding="async" style={{ opacity, scale }} onError={(e) => { e.currentTarget.style.display = "none"; }} />
+    <motion.div className="ps__slide" style={{ opacity }}>
+      <img className="ps__bg" src={photo.src} alt="" aria-hidden="true" loading="lazy" decoding="async" />
+      <motion.img className="ps__img" src={photo.src} alt={caption} loading="lazy" decoding="async" style={{ scale }} onError={(e) => { e.currentTarget.style.display = "none"; }} />
+    </motion.div>
   );
 }
 
-// A pinned scroll scene: the page holds while photos replace each other with a slow zoom.
+// A pinned scroll scene: the page holds while the photos replace each other.
 export default function PhotoStack() {
   const s = extrasData.stack;
   const n = s.photos.length;
@@ -32,7 +35,7 @@ export default function PhotoStack() {
       <section className="ps ps--static" aria-label={t(s.eyebrow)}>
         <div className="container ps__grid">
           {s.photos.map((ph) => (
-            <figure key={ph.src}><img src={ph.src} alt={ph.caption} loading="lazy" /><figcaption>{t(ph.caption)}</figcaption></figure>
+            <figure key={ph.src}><div className="ps__frame"><img src={ph.src} alt={t(ph.caption)} loading="lazy" decoding="async" /></div><figcaption>{t(ph.caption)}</figcaption></figure>
           ))}
         </div>
       </section>
@@ -42,7 +45,7 @@ export default function PhotoStack() {
   return (
     <section ref={ref} className="ps" style={{ height: `${n * 90}vh` }} aria-label={t(s.eyebrow)}>
       <div className="ps__stage">
-        {s.photos.map((ph, i) => <Slide key={ph.src} photo={ph} i={i} n={n} p={p} />)}
+        {s.photos.map((ph, i) => <Slide key={ph.src} photo={ph} i={i} n={n} p={p} caption={t(ph.caption)} />)}
         <div className="ps__shade" aria-hidden="true" />
         <div className="ps__cap" aria-live="polite">
           <p className="eyebrow">{t(s.eyebrow)}</p>

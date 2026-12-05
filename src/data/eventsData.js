@@ -13,8 +13,8 @@ export const eventsHeading = {
 };
 
 export const dayHeadings = [
-  { day: 1, label: "Day One", weekday: "Sunday", date: "13th December 2026", numeral: "13", hindi: "शुभारंभ", theme: "A Celebration of Love", note: "Vinayak Sthapana and Kalash" },
-  { day: 2, label: "Day Two", weekday: "Monday", date: "14th December 2026", numeral: "14", hindi: "मंगल परिणय", theme: "The Beginning of Forever", note: "The sacred rites of marriage" },
+  { day: 1, label: "Day One", weekday: "Sunday", date: "13th December 2026", numeral: "13", title: "Shubharambh", hindi: "शुभारंभ", theme: "A Celebration of Love", note: "Vinayak Sthapana and Kalash" },
+  { day: 2, label: "Day Two", weekday: "Monday", date: "14th December 2026", numeral: "14", title: "Mangal Parinay", hindi: "मंगल परिणय", theme: "The Beginning of Forever", note: "The sacred rites of marriage" },
 ];
 
 const VENUE = "The Exotica";
@@ -84,7 +84,7 @@ export const eventsData = [
     date: "14th December 2026", time: "On the baraat's arrival", startISO: "", durationMin: 0,
     venue: VENUE, address: ADDRESS, illustration: "/illustrations/venue.jpg",
     description: "At the auspicious hour the baraat arrives at The Exotica with music and celebration, and is welcomed with the toran.",
-    host: "Welcomed by Shri Sureshchand ji, Shri Saurabh ji and Shri Sandeep ji Rathi.",
+    host: "Welcomed by Shri Sureshchand ji, Shri Sourabh ji and Shri Sandeep ji Rathi.",
     dressCode: "", mapLink: "",
   },
   {
@@ -99,8 +99,11 @@ export const eventsData = [
     id: "bhoj", day: 2, hindi: "स्वरुचि भोज", title: "Wedding Dinner", subtitle: "Swaruchi Bhoj",
     tagline: "A Feast of Forever", short: "Wedding Dinner",
     date: "14th December 2026", time: "7:00 PM", startISO: "2026-12-14T19:00:00+05:30", durationMin: 150,
-    venue: VENUE, address: ADDRESS, illustration: "",
+    venue: VENUE, address: ADDRESS, illustration: "/photos/exotica.jpg",
     description: "A feast of your choice, shared with the newly married couple and both families.",
     dressCode: "", mapLink: "",
   },
 ];
+
+// Show the invitation artwork (illustrations) on each festival card. Set to false for a text-only timeline.
+export const showEventArt = true;

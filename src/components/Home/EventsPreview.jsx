@@ -1,5 +1,4 @@
 import { dayHeadings, eventsData } from "../../data/eventsData";
-import { visibleEvents } from "../../lib/guest";
 import { useLang } from "../../i18n/LangContext";
 import { Link } from "../../lib/router";
 import SectionHeading from "../common/SectionHeading";
@@ -9,7 +8,7 @@ import "./Home.css";
 // Two columns, one per day: just times and names. The full details are on the Celebrations page.
 export default function EventsPreview() {
   const { t, lang } = useLang();
-  const events = visibleEvents(eventsData);
+  const events = eventsData;
   return (
     <section id="glance" className="section glance" aria-labelledby="glance-title">
       <div className="container">
@@ -21,7 +20,7 @@ export default function EventsPreview() {
             return (
               <Reveal key={day.day} className="gday" delay={di * 0.15} y={44} duration={1.1}>
                 <p className="gday__num" aria-hidden="true">{day.numeral}</p>
-                <h3 className="gday__head"><span lang="hi">{day.hindi}</span><small>{t(day.weekday)}, {t(day.date)}</small></h3>
+                <h3 className="gday__head"><span lang={lang}>{lang === "hi" ? day.hindi : day.title}</span><small>{t(day.weekday)}, {t(day.date)}</small></h3>
                 <ul>
                   {list.map((e) => (
                     <li key={e.id}><time>{t(e.time)}</time><span>{lang === "hi" ? e.hindi : e.title}</span></li>

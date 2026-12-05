@@ -5,6 +5,7 @@ import { invitationHeading, invitationPages, invitationPdf } from "../../data/in
 import { useLang } from "../../i18n/LangContext";
 import SectionHeading from "../common/SectionHeading";
 import Reveal from "../common/Reveal";
+import Envelope from "./Envelope";
 import "./Invitation.css";
 
 const EASE = [0.22, 1, 0.36, 1];
@@ -31,8 +32,9 @@ export default function Invitation({ withHeading = true }) {
   return (
     <section id="invitation" className="section invite" aria-labelledby="invite-title">
       <div className="container">
-        {withHeading ? <SectionHeading eyebrow={invitationHeading.eyebrow} title={invitationHeading.heading} lead={invitationHeading.lead} headingId="invite-title" /> : <h2 className="sr-only" id="invite-title">{invitationHeading.heading}</h2>}
+        {withHeading ? <SectionHeading eyebrow={invitationHeading.eyebrow} title={invitationHeading.heading} lead={invitationHeading.lead} headingId="invite-title" /> : <h2 className="sr-only" id="invite-title">{t(invitationHeading.heading)}</h2>}
 
+        <Envelope>
         <div className="invite__book" tabIndex={0} onKeyDown={onKey} role="region" aria-roledescription="carousel" aria-label={t(invitationHeading.heading)}>
           <button type="button" className="invite__btn invite__btn--prev" onClick={() => go(-1)} aria-label={t("Previous page")}><ChevronLeft size={26} strokeWidth={1.4} /></button>
           <div className="invite__stage">
@@ -71,6 +73,7 @@ export default function Invitation({ withHeading = true }) {
         <Reveal className="invite__dl">
           <a className="btn btn--solid" href={invitationPdf} download="Varun-Radhika-Wedding-Invitation.pdf"><Download size={17} strokeWidth={1.6} aria-hidden="true" /> {t("Download the invitation (PDF)")}</a>
         </Reveal>
+        </Envelope>
       </div>
     </section>
   );

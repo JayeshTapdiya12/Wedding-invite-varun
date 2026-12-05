@@ -83,12 +83,12 @@ export default function VideoSection() {
   }, [open]);
 
   return (
-    <section id="films" className="section films on-dark" aria-labelledby="films-title">
+    <section id="films" className="section films" aria-labelledby="films-title">
       <div className="container">
         <SectionHeading eyebrow={copy.eyebrow} title={copy.heading} headingId="films-title" />
 
         <Reveal y={50} duration={1.2}>
-          <button className="films__stage" onClick={openPlayer} aria-label={`Play ${video.title}`}>
+          <button className="films__stage" onClick={openPlayer} aria-label={`${t("Play")} ${t(video.title)}`}>
             <AnimatePresence mode="popLayout" initial={false}>
               <motion.img
                 key={video.id}
@@ -159,7 +159,7 @@ export default function VideoSection() {
               <Player key={video.id} video={video} />
             </motion.div>
             <p className="vplayer__title">{t(video.title)}</p>
-            <button ref={closeRef} className="vplayer__close" onClick={closePlayer} aria-label="Close video">
+            <button ref={closeRef} className="vplayer__close" onClick={closePlayer} aria-label={t("Close video")}>
               <X size={26} strokeWidth={1.4} />
             </button>
           </motion.div>

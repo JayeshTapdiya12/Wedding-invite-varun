@@ -6,7 +6,7 @@
 // =====================================================================
 
 export const invitationHeading = {
-  eyebrow: "परिणयोत्सव",
+  eyebrow: "Parinayotsav",
   heading: "Our Wedding Invitation",
   lead: "The card, exactly as it was sent to our families. Turn the pages, or download it to keep.",
 };
@@ -49,29 +49,16 @@ export const families = [
     hindi: "राधिका",
     lines: [
       "Granddaughter of Smt. Pushpadevi ji & Shri Sureshchand ji Rathi",
-      "Daughter of Smt. Priyanka ji & Shri Saurabh ji Rathi",
+      "Daughter of Smt. Priyanka ji & Shri Sourabh ji Rathi",
     ],
   },
 ];
 
 // Names exactly as printed (in Hindi). They are shown in both languages.
 export const welcomeLists = [
-  { title: "प्रतीक्षारत", english: "Awaiting your presence", names: ["सौ. डॉ. पूरण कांता काबरा - रामकृष्ण काबरा", "सौ. प्रीति काबरा - आनंद काबरा"] },
-  { title: "दर्शनाभिलाषी", english: "With warm regards", names: ["सौ. लक्ष्मी देवी - श्री बालकृष्ण", "श्री जयकृष्ण", "श्रीमती शशि", "श्रीमती शारदा", "श्रीमती उषा", "श्रीमती वीणा (मुंबई)", "सौ. सरिता - डॉ. प्रवीण", "सौ. विनीता - मनीष"] },
-  { title: "स्वागतातुर", english: "Eagerly welcoming you", names: ["सौ. गीता - मनोज", "सौ. सरोज - राजीव", "सौ. रुचि - मनीष", "मनमोहन", "सौ. सारिका - अतुल", "सौ. पूजा - घनश्याम", "सौ. पूजा - रूपेश", "डॉ. मिलन - डॉ. सागर", "सौ. आकांक्षा - सार्थक"] },
-  { title: "युवा मेज़बान", english: "Young hosts", names: ["चाहत - रिया - अक्षत - आदित्य - अंशुमन", "प्रथम - शाश्वी"] },
-  { title: "स्नेहिल मनुहार", english: "Samast Kabra Parivar", names: ["सौ. वीणा - श्री गोपाल जी अजमेरा", "सौ. दीपाली - श्री श्याम जी मंत्री", "सौ. डॉ. कविता - सीए नितिन जी गांधी"] },
-];
-
-export const contactsHeading = { eyebrow: "Need Help?", heading: "Who to Call", lead: "Our family is happy to help with anything, from directions to arrangements." };
-
-// phone = digits with country code 91 (used for the call and WhatsApp buttons). Remove any line to hide it.
-export const contacts = [
-  { name: "Ramkrishna Kabra", hindi: "रामकृष्ण काबरा", place: "Indore", phone: "919303260050", shown: "93032 60050" },
-  { name: "Anand Kabra", hindi: "आनंद काबरा", place: "Hyderabad", phone: "919052777743", shown: "90527 77743" },
-  { name: "Nitin Ji Gandhi", hindi: "नितिन जी गांधी", place: "", phone: "919850364027", shown: "98503 64027" },
-  { name: "Suyash Tapadiya", hindi: "सुयश तापड़िया", place: "", phone: "918359838283", shown: "83598 38283" },
-  { name: "Jayesh Tapadiya", hindi: "जयेश तापड़िया", place: "", phone: "917869148854", shown: "78691 48854" },
-  { name: "Aditya Gandhi", hindi: "आदित्य गांधी", place: "", phone: "919309352512", shown: "93093 52512" },
-  { name: "Rajeev Kabra", hindi: "राजीव काबरा", place: "", phone: "919425058316", shown: "94250 58316" },
+  { title: "प्रतीक्षारत", english: "Awaiting your presence", names: ["सौ. डॉ. पूरण कांता काबरा - रामकृष्ण काबरा", "सौ. प्रीति काबरा - आनंद काबरा"], namesEn: ["Smt. Dr. Puran Kanta Kabra - Ramkrishna Kabra", "Smt. Preeti Kabra - Anand Kabra"] },
+  { title: "दर्शनाभिलाषी", english: "With warm regards", names: ["सौ. लक्ष्मी देवी - श्री बालकृष्ण", "श्री जयकृष्ण", "श्रीमती शशि", "श्रीमती शारदा", "श्रीमती उषा", "श्रीमती वीणा (मुंबई)", "सौ. सरिता - डॉ. प्रवीण", "सौ. विनीता - मनीष"], namesEn: ["Smt. Laxmi Devi - Shri Balkrishna", "Shri Jaykrishna", "Smt. Shashi", "Smt. Sharda", "Smt. Usha", "Smt. Veena (Mumbai)", "Smt. Sarita - Dr. Praveen", "Smt. Vinita - Manish"] },
+  { title: "स्वागतातुर", english: "Eagerly welcoming you", names: ["सौ. गीता - मनोज", "सौ. सरोज - राजीव", "सौ. रुचि - मनीष", "मनमोहन", "सौ. सारिका - अतुल", "सौ. पूजा - घनश्याम", "सौ. पूजा - रूपेश", "डॉ. मिलन - डॉ. सागर", "सौ. आकांक्षा - सार्थक"], namesEn: ["Smt. Geeta - Manoj", "Smt. Saroj - Rajeev", "Smt. Ruchi - Manish", "Manmohan", "Smt. Sarika - Atul", "Smt. Pooja - Ghanshyam", "Smt. Pooja - Rupesh", "Dr. Milan - Dr. Sagar", "Smt. Akanksha - Sarthak"] },
+  { title: "युवा मेज़बान", english: "Young hosts", names: ["चाहत - रिया - अक्षत - आदित्य - अंशुमन", "प्रथम - शाश्वी"], namesEn: ["Chahat - Riya - Akshat - Aditya - Anshuman", "Pratham - Shashwi"] },
+  { title: "स्नेहिल मनुहार", english: "Samast Kabra Parivar", names: ["सौ. वीणा - श्री गोपाल जी अजमेरा", "सौ. दीपाली - श्री श्याम जी मंत्री", "सौ. डॉ. कविता - सीए नितिन जी गांधी"], namesEn: ["Smt. Veena - Shri Gopal Ji Ajmera", "Smt. Deepali - Shri Shyam Ji Mantri", "Smt. Dr. Kavita - CA Nitin Ji Gandhi"] },
 ];

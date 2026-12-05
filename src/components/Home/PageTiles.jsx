@@ -16,7 +16,7 @@ export default function PageTiles() {
           {pagesData.map((p, i) => (
             <Reveal as="li" key={p.path} delay={(i % 3) * 0.08} y={40}>
               <Link to={p.path} className="tile">
-                <img src={p.photo} alt="" loading="lazy" decoding="async" style={{ objectPosition: p.pos }} />
+                <img src={p.photo} alt="" loading="lazy" decoding="async" style={{ objectPosition: p.pos }} onError={(e) => { e.currentTarget.style.display = "none"; }} />
                 <span className="tile__shade" aria-hidden="true" />
                 <span className="tile__txt"><strong>{t(p.label)}</strong><small>{t(p.blurb)}</small></span>
               </Link>

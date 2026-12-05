@@ -5,12 +5,11 @@
 // The Google Sheet script in docs/google-sheet-rsvp.gs files each type into its own tab.
 import { weddingData } from "../data/weddingData";
 import { v9Data } from "../data/v9Data";
-import { currentGuest } from "./guest";
 
 export async function sendExtra(type, fields) {
   const { endpoint, provider, headers } = weddingData.rsvp;
   if (!endpoint) return { ok: false, code: "NOT_CONFIGURED" };
-  const body = JSON.stringify({ type, ...fields, invite: currentGuest()?.slug || "", submittedAt: new Date().toISOString() });
+  const body = JSON.stringify({ type, ...fields, submittedAt: new Date().toISOString() });
   try {
     if (provider === "apps-script") {
       await fetch(endpoint, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body });
@@ -33,18 +32,6 @@ export async function submitExtra(type, fields, whatsappText) {
     return { ok: true, via: "whatsapp" };
   }
   return r;
-}
-
-// Once per browser tab, and only for people who opened a personal ?g= link. Records the link name, nothing else.
-export function trackOpen() {
-  try {
-    const g = currentGuest();
-    if (!v9Data.tracking.enabled || !g || !weddingData.rsvp.endpoint) return;
-    const key = `vr-open-${g.slug}`;
-    if (sessionStorage.getItem(key)) return;
-    sessionStorage.setItem(key, "1");
-    sendExtra("open", {});
-  } catch { /* tracking must never break the page */ }
 }
 
 // Free forecast, no key. Returns [{ date, max, min, rain, code }] for the wedding dates, or [] when it isn't available yet.

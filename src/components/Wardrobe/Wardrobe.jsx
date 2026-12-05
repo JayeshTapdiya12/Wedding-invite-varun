@@ -1,8 +1,6 @@
 import { motion } from "framer-motion";
 import { Download } from "lucide-react";
 import { wardrobeCards, wardrobeHeading, wardrobePoster } from "../../data/wardrobeData";
-import { eventsData } from "../../data/eventsData";
-import { currentGuest, visibleEvents } from "../../lib/guest";
 import { useLang } from "../../i18n/LangContext";
 import { Link } from "../../lib/router";
 import SectionHeading from "../common/SectionHeading";
@@ -12,14 +10,12 @@ import "./Wardrobe.css";
 // The wardrobe planner: one card per dressed celebration, with colour swatches.
 export default function Wardrobe({ withHeading = true }) {
   const { t, lang } = useLang();
-  const guest = currentGuest();
-  const allowed = new Set(visibleEvents(eventsData).map((e) => e.id));
-  const cards = wardrobeCards.filter((c) => !guest || allowed.has(c.event));
+  const cards = wardrobeCards;
 
   return (
     <section id="wardrobe" className="section wardrobe" aria-labelledby="wardrobe-title">
       <div className="container">
-        {withHeading ? <SectionHeading eyebrow={wardrobeHeading.eyebrow} title={wardrobeHeading.heading} lead={wardrobeHeading.lead} headingId="wardrobe-title" /> : <h2 className="sr-only" id="wardrobe-title">{wardrobeHeading.heading}</h2>}
+        {withHeading ? <SectionHeading eyebrow={wardrobeHeading.eyebrow} title={wardrobeHeading.heading} lead={wardrobeHeading.lead} headingId="wardrobe-title" /> : <h2 className="sr-only" id="wardrobe-title">{t(wardrobeHeading.heading)}</h2>}
 
         <ul className="wr__grid">
           {cards.map((c, i) => (
@@ -46,7 +42,7 @@ export default function Wardrobe({ withHeading = true }) {
         </ul>
 
         <Reveal className="wr__poster" y={40} duration={1.2}>
-          <img src={wardrobePoster.src} alt={wardrobePoster.alt} loading="lazy" decoding="async" />
+          <img src={wardrobePoster.src} alt={t(wardrobePoster.alt)} loading="lazy" decoding="async" />
           <div>
             <p className="eyebrow">{t(wardrobePoster.title)}</p>
             <p className="wr__poster-note">{t(wardrobePoster.note)}</p>

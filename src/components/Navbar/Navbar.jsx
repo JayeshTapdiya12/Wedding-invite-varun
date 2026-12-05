@@ -52,11 +52,11 @@ export default function Navbar({ ready = true }) {
       transition={{ duration: 0.9, ease: EASE, delay: 0.3 }}
     >
       <div className="nav__bar">
-        <Link to="/" className="nav__logo" aria-label={`${d.groom.firstName} and ${d.bride.firstName} – home`} onClick={go}>
+        <Link to="/" className="nav__logo" aria-label={`${lang === "hi" ? d.groom.hindiName : d.groom.firstName} ${t("and")} ${lang === "hi" ? d.bride.hindiName : d.bride.firstName} – ${t("Home")}`} onClick={go}>
           {d.groom.monogram}<span>&amp;</span>{d.bride.monogram}
         </Link>
 
-        <nav className="nav__links" aria-label="Primary">
+        <nav className="nav__links" aria-label={t("Main menu")}>
           {bar.map(([label, to]) => (
             <Link key={to} to={to} className={path === to ? "is-active" : ""} aria-current={path === to ? "page" : undefined}>
               {t(label)}
@@ -74,7 +74,7 @@ export default function Navbar({ ready = true }) {
             <span className={lang === "en" ? "on" : ""}>EN</span>
             <span className={lang === "hi" ? "on" : ""}>हिं</span>
           </button>
-          <button className="nav__toggle" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Close menu" : "Open menu"}>
+          <button className="nav__toggle" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="mobile-menu" aria-label={t(open ? "Close menu" : "Open menu")}>
             {open ? <X size={26} strokeWidth={1.4} /> : <Menu size={26} strokeWidth={1.4} />}
           </button>
         </div>
@@ -102,6 +102,11 @@ export default function Navbar({ ready = true }) {
                 ))}
               </ul>
             </nav>
+            <div className="nav__sheet-tools">
+              <button className="nav__sheet-lang" onClick={() => setLang(toHindi ? "hi" : "en")} lang={toHindi ? "hi" : "en"}>
+                {toHindi ? "हिन्दी में देखें" : "View in English"}
+              </button>
+            </div>
             <motion.p className="nav__sheet-foot" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.8 }}>
               {t(d.dateRange)} · {d.hashtag}
             </motion.p>

@@ -12,8 +12,8 @@
  *      provider: "apps-script",
  * 5. If you edit this script later, use Deploy -> Manage deployments -> edit -> New version.
  *
- * New tabs "Songs", "Capsule" and "Opened" are created automatically when the first song request, time-capsule note
- * or personal-link open arrives. After editing this script: Deploy -> Manage deployments -> edit -> New version.
+ * New tabs "Songs" and "Capsule" are created automatically when the first song request, time-capsule note
+ * arrives. After editing this script: Deploy -> Manage deployments -> edit -> New version.
  *
  * Optional wishes wall: use the "Approved" column (J) and type YES for wishes you want shown publicly,
  * then set wishesWall.readUrl to the same web app URL and wishesWall.enabled to true.
@@ -26,7 +26,6 @@ function doPost(e) {
   // Song requests, time-capsule notes and "link opened" pings each get their own tab (created automatically).
   if (type === "song")    return add_(ss, "Songs",   ["Time", "Song", "Artist", "Name", "Invite link"], [new Date(), d.song, d.artist, d.name, d.invite || ""]);
   if (type === "capsule") return add_(ss, "Capsule", ["Time", "Name", "Note", "Invite link", "Public (type YES)"], [new Date(), d.name, d.note, d.invite || ""]);
-  if (type === "open")    return add_(ss, "Opened",  ["Time", "Invite link"], [new Date(), d.invite || ""]);
 
   // RSVP (the first tab)
   ss.getSheets()[0].appendRow([

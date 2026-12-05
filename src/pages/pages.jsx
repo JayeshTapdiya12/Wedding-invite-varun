@@ -5,7 +5,6 @@ import { galleryHeading } from "../data/galleryData";
 import { wardrobeHeading } from "../data/wardrobeData";
 import { invitationHeading, familiesHeading } from "../data/invitationData";
 import { usePhase } from "../hooks/usePhase";
-import { trackOpen } from "../lib/extraApi";
 import ErrorBoundary from "../components/common/ErrorBoundary";
 import PageHero from "../components/common/PageHero";
 import Hero from "../components/Hero/Hero";
@@ -25,17 +24,8 @@ import Venue from "../components/Venue/Venue";
 import Travel from "../components/Travel/Travel";
 import Weather from "../components/Weather/Weather";
 import IndoreGuide from "../components/IndoreGuide/IndoreGuide";
-import TableFinder from "../components/TableFinder/TableFinder";
 import Invitation from "../components/Invitation/Invitation";
 import Family from "../components/Family/Family";
-import LiveStream from "../components/LiveStream/LiveStream";
-import Quiz from "../components/Quiz/Quiz";
-import PhotoBooth from "../components/PhotoBooth/PhotoBooth";
-import Album from "../components/Album/Album";
-import WishesWall from "../components/WishesWall/WishesWall";
-import VoiceNote from "../components/VoiceNote/VoiceNote";
-import TimeCapsule from "../components/TimeCapsule/TimeCapsule";
-import ThankYou from "../components/ThankYou/ThankYou";
 
 // One broken section never blanks the whole page: it is skipped and the error is logged in the browser console.
 const Safe = ({ children }) => <ErrorBoundary silent>{children}</ErrorBoundary>;
@@ -43,7 +33,6 @@ const Safe = ({ children }) => <ErrorBoundary silent>{children}</ErrorBoundary>;
 export function HomePage({ ready }) {
   const phase = usePhase();
   const after = phase === "after";
-  useEffect(() => { trackOpen(); }, []);
   return (
     <>
       <Hero ready={ready} />
@@ -51,7 +40,6 @@ export function HomePage({ ready }) {
       <Safe><Teaser /></Safe>
       <Safe><CoupleReveal /></Safe>
       <Safe><CarouselSection /></Safe>
-      {after && <Safe><ThankYou /></Safe>}
       <Safe><PhotoStack /></Safe>
       <Safe><EventsPreview /></Safe>
       <Safe><PageTiles /></Safe>
@@ -88,7 +76,6 @@ export function VenuePage() {
   return (
     <Page hero={{ eyebrow: "The Wedding Venue", title: d.venue.name, lead: d.venue.address }}>
       <Safe><Venue /></Safe>
-      <Safe><TableFinder /></Safe>
     </Page>
   );
 }
@@ -105,23 +92,7 @@ export function InvitationPage() {
   return <Page hero={{ eyebrow: invitationHeading.eyebrow, title: invitationHeading.heading, lead: invitationHeading.lead }}><Safe><Invitation withHeading={false} /></Safe></Page>;
 }
 export function FamilyPage() {
-  return <Page hero={{ eyebrow: familiesHeading.eyebrow, title: "Family & Contacts", lead: familiesHeading.lead }}><Safe><Family withHeading={false} /></Safe></Page>;
-}
-export function PlayPage() {
-  const phase = usePhase();
-  const after = phase === "after";
-  return (
-    <Page hero={{ eyebrow: "Make It Memorable", title: "Play & Share", lead: "A quiz, a selfie frame, a shared album and a letter to the future." }}>
-      {after && <Safe><ThankYou /></Safe>}
-      {!after && <Safe><LiveStream /></Safe>}
-      {!after && <Safe><Quiz /></Safe>}
-      <Safe><PhotoBooth /></Safe>
-      <Safe><Album /></Safe>
-      <Safe><WishesWall /></Safe>
-      <Safe><VoiceNote /></Safe>
-      <Safe><TimeCapsule /></Safe>
-    </Page>
-  );
+  return <Page hero={{ eyebrow: familiesHeading.eyebrow, title: "Our Families", lead: familiesHeading.lead }}><Safe><Family withHeading={false} /></Safe></Page>;
 }
 
 // path -> page. Anything else shows the home page.
@@ -135,5 +106,4 @@ export const routes = {
   "/travel": TravelPage,
   "/invitation": InvitationPage,
   "/family": FamilyPage,
-  "/play": PlayPage,
 };

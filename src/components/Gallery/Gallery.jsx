@@ -43,10 +43,10 @@ function Lightbox({ items, index, onClose, onGo }) {
   }, [index, items]);
 
   return (
-    <motion.div className="lb" role="dialog" aria-modal="true" aria-label="Photo viewer" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.4 }} onClick={onClose}>
-      <button ref={closeRef} className="lb__btn lb__close" onClick={onClose} aria-label="Close photo viewer"><X size={24} strokeWidth={1.4} /></button>
-      <button className="lb__btn lb__prev" onClick={(e) => { e.stopPropagation(); go(-1); }} aria-label="Previous photo"><ChevronLeft size={28} strokeWidth={1.3} /></button>
-      <button className="lb__btn lb__next" onClick={(e) => { e.stopPropagation(); go(1); }} aria-label="Next photo"><ChevronRight size={28} strokeWidth={1.3} /></button>
+    <motion.div className="lb" role="dialog" aria-modal="true" aria-label={t("Photo viewer")} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.4 }} onClick={onClose}>
+      <button ref={closeRef} className="lb__btn lb__close" onClick={onClose} aria-label={t("Close photo viewer")}><X size={24} strokeWidth={1.4} /></button>
+      <button className="lb__btn lb__prev" onClick={(e) => { e.stopPropagation(); go(-1); }} aria-label={t("Previous photo")}><ChevronLeft size={28} strokeWidth={1.3} /></button>
+      <button className="lb__btn lb__next" onClick={(e) => { e.stopPropagation(); go(1); }} aria-label={t("Next photo")}><ChevronRight size={28} strokeWidth={1.3} /></button>
 
       <div className="lb__stage" onClick={(e) => e.stopPropagation()}>
         <AnimatePresence mode="wait" custom={dir} initial={false}>
@@ -71,7 +71,7 @@ function Lightbox({ items, index, onClose, onGo }) {
               else if (info.offset.x > SWIPE) go(-1);
             }}
           >
-            <img src={item.src} alt={item.caption} draggable="false" />
+            <img src={item.src} alt={t(item.caption)} draggable="false" loading="lazy" decoding="async" />
             <figcaption>
               <span>{t(item.caption)}</span>
               <small>{index + 1} / {items.length}</small>
@@ -94,9 +94,9 @@ export default function Gallery({ standalone = false }) {
   return (
     <section id="gallery" className="section gallery on-dark" aria-labelledby="gallery-title">
       <div className="container">
-        {standalone ? <h2 className="sr-only" id="gallery-title">{galleryHeading.heading}</h2> : <SectionHeading eyebrow={galleryHeading.eyebrow} title={galleryHeading.heading} headingId="gallery-title" />}
+        {standalone ? <h2 className="sr-only" id="gallery-title">{t(galleryHeading.heading)}</h2> : <SectionHeading eyebrow={galleryHeading.eyebrow} title={galleryHeading.heading} headingId="gallery-title" />}
 
-        <div className="gallery__tabs" role="group" aria-label="Filter photos by category">
+        <div className="gallery__tabs" role="group" aria-label={t("Filter photos by category")}>
           {galleryCategories.map((c) => (
             <button key={c} className={`gallery__tab ${c === cat ? "is-active" : ""}`} aria-pressed={c === cat} onClick={() => setCat(c)}>
               {t(c)}

@@ -3,7 +3,6 @@ import { weddingData as d } from "../../data/weddingData";
 import { useLang } from "../../i18n/LangContext";
 import SplitText from "../common/SplitText";
 import Reveal from "../common/Reveal";
-import ShareButton from "../common/ShareButton";
 import { extrasData } from "../../data/extrasData";
 import { FloralSprig, GoldDivider } from "../common/Ornaments";
 import "./Closing.css";
@@ -24,7 +23,7 @@ export default function Closing() {
 
         <div className="container closing__inner">
           <motion.div initial={{ opacity: 0, scale: 0.7 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: 1.4, ease: EASE }}>
-            <img className="closing__logo" src="/logo.png" alt={`${d.hashtag} wedding logo`} width="900" height="652" loading="lazy" />
+            <img className="closing__logo" src="/logo.png" alt={`${d.hashtag} ${t("Wedding logo").toLowerCase()}`} width="900" height="652" loading="lazy" />
           </motion.div>
 
           <h2 className="closing__line" id="closing-line">
@@ -48,10 +47,6 @@ export default function Closing() {
             ))}
           </ul>
 
-          <Reveal className="closing__share" delay={0.2}>
-            <p>{t(extrasData.share.text)}</p>
-            <ShareButton />
-          </Reveal>
         </div>
       </section>
 

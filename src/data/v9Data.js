@@ -123,15 +123,4 @@ export const v9Data = {
     // Favourite photos guests can download in full size (from /public/photos)
     downloads: ["neer3964", "neer4201", "neer4543", "dsc00485", "neer4912", "neer4605"],
   },
-
-  // ---------- Link-opened tracking (anonymous: only the personal-link name is recorded) ----------
-  // Needs the same web-app URL as the RSVP. Records "who opened their link" so you can send reminders to the rest.
-  tracking: { enabled: true },
-
-  // ---------- Reminder messages (used by `npm run reminders`) ----------
-  reminders: [
-    { id: "30days", daysBefore: 30, text: "Namaste {name} 🙏\nOnly 30 days to go for Varun & Radhika's wedding (13th & 14th Dec, Indore)! See all the details here:\n{link}" },
-    { id: "7days", daysBefore: 7, text: "Namaste {name} 🙏\nJust 7 days to go! Travel, stay and the weather are all on your invitation page:\n{link}" },
-    { id: "1day", daysBefore: 1, text: "Namaste {name} 🙏\nTomorrow is the day! The venue, timings and directions are here:\n{link}\nCan't wait to see you." },
-  ],
 };

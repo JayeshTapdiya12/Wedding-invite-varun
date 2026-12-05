@@ -1,5 +1,5 @@
 // A tiny router (no extra package). Every page has its own address, for example /celebrations.
-// The guest's link settings (?g=..., ?lang=..., ?phase=...) are carried along when moving between pages.
+// Link settings (?lang=..., ?phase=..., ?theme=...) are carried along when moving between pages.
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 
 const RouterContext = createContext({ path: "/", navigate: () => {} });

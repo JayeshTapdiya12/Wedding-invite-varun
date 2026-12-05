@@ -19,14 +19,14 @@ export default function Venue() {
 
         <div className="venue__grid">
           <Reveal className="venue__photo" y={50} duration={1.2}>
-            <img src={v.image} alt={`${v.name}, the wedding venue`} loading="lazy" decoding="async" />
+            <img src={v.image} alt={`${t(v.name)}, ${t("the wedding venue")}`} loading="lazy" decoding="async" />
             <span className="venue__photo-frame" aria-hidden="true" />
           </Reveal>
 
           <div className="venue__info">
             <Reveal as="p" className="eyebrow" y={12}>{t("The Wedding Venue")}</Reveal>
-            <Reveal as="h3" className="venue__name" delay={0.08}>{v.name}</Reveal>
-            <Reveal as="address" className="venue__addr" delay={0.14}>{v.address}</Reveal>
+            <Reveal as="h3" className="venue__name" delay={0.08}>{t(v.name)}</Reveal>
+            <Reveal as="address" className="venue__addr" delay={0.14}>{t(v.address)}</Reveal>
             {v.note && (
               <Reveal as="p" className="venue__note" delay={0.2}>
                 <Car size={18} strokeWidth={1.4} aria-hidden="true" /> {t(v.note)}
@@ -42,7 +42,7 @@ export default function Venue() {
 
         <Reveal className="venue__map" y={40} duration={1.1}>
           <iframe
-            title={`Map showing ${v.name}`}
+            title={`${t("Map showing")} ${t(v.name)}`}
             src={embed}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"

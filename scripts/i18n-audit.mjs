@@ -52,7 +52,7 @@ const SKIP2 = new Set(["id", "day", "event", "src", "image", "photo", "pos", "st
 const walkAll = (o) => { if (typeof o === "string") { if (!/^#|^\/|^\d|[ऀ-ॿ]/.test(o)) add(o); } else if (Array.isArray(o)) o.forEach(walkAll); else if (o && typeof o === "object") for (const [k, v] of Object.entries(o)) if (!SKIP2.has(k)) walkAll(v); };
 walkAll(eventsData); walkAll(dayHeadings);
 walkAll(wardrobe.wardrobeCards); walkAll(wardrobe.wardrobeHeading); walkAll(wardrobe.wardrobePoster);
-walkAll(invitation.invitationHeading); walkAll(invitation.invitationPages); walkAll(invitation.families); walkAll(invitation.familiesHeading); walkAll(invitation.contactsHeading);
+walkAll(invitation.invitationHeading); walkAll(invitation.invitationPages); walkAll(invitation.families); walkAll(invitation.familiesHeading);
 invitation.welcomeLists.forEach((l) => add(l.english));
 walkAll(pagesData);
 Object.values(galleryHeading).forEach(add);

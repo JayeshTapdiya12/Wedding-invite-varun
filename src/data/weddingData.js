@@ -16,7 +16,7 @@ export const weddingData = {
     firstName: "Radhika",
     lastName: "Rathi",
     fullName: "Radhika Rathi",
-    parents: "Daughter of Smt. Priyanka ji & Shri Saurabh ji Rathi",
+    parents: "Daughter of Smt. Priyanka ji & Shri Sourabh ji Rathi",
     monogram: "R",
     hindiName: "राधिका",
   },
@@ -70,7 +70,12 @@ export const weddingData = {
   // ---------- Music ----------
   // "" = built-in synthesised Indian-classical ambience (no file needed).
   // Or put your song in /public/music/ and use e.g. "/music/song.mp3"
-  music: { file: "" },
+  music: {
+    file: "/music/wedding-song.mp3",
+    // Optional music per page. Put files in /public/music and fill in a path, e.g. "/celebrations": "/music/shehnai.mp3".
+    // A page left empty plays the default music above.
+    routes: { "/": "", "/celebrations": "", "/gallery": "", "/stories": "", "/wardrobe": "", "/venue": "", "/travel": "", "/invitation": "", "/family": "" },
+  },
 
   // ---------- Videos ----------
   // type "file"    -> put the MP4 in /public/videos and set src: "/videos/teaser.mp4"
@@ -114,7 +119,7 @@ export const weddingData = {
     heading: "Find Your Way to Our Celebration",
     name: "The Exotica",
     address: "Mangliya Sadak, Bypass Road, Indore, Madhya Pradesh 453771",
-    image: "/illustrations/venue.jpg",
+    image: "/photos/exotica.jpg",
     // Search text for the embedded map and Get Directions. Replace with the exact venue name/address,
     // or paste a full Google Maps embed URL into mapEmbedUrl / a share link into directionsUrl.
     mapQuery: "The Exotica, Indore",
@@ -164,16 +169,20 @@ export const weddingData = {
     youtubeId: "", // id of the YouTube live / unlisted video
   },
 
-  // ---------- Couple quiz (turn on after writing real questions) ----------
+  // ---------- Wedding quiz (every answer comes from the invitation, so nothing here is invented) ----------
+  // To add questions about the two of you ("Where did Varun and Radhika first meet?"), write them here with the real answers.
+  // answer = index (starting at 0) of the correct option.
   quiz: {
-    enabled: false,
+    enabled: true,
     eyebrow: "Just For Fun",
-    heading: "How Well Do You Know Us?",
-    // answer = index (starting at 0) of the correct option. These are SAMPLES: replace them.
+    heading: "How Well Do You Know the Wedding?",
     questions: [
-      { q: "SAMPLE: Where did Varun and Radhika first meet?", options: ["At a cafe", "At a wedding", "Through family", "On a trip"], answer: 0 },
-      { q: "SAMPLE: Who said \"I love you\" first?", options: ["Varun", "Radhika", "Both together", "Nobody remembers"], answer: 1 },
-      { q: "SAMPLE: What is their favourite thing to do together?", options: ["Travel", "Cook", "Watch movies", "Eat out"], answer: 3 },
+      { q: "In which city is the wedding?", options: ["Bhopal", "Indore", "Ujjain", "Jaipur"], answer: 1 },
+      { q: "At what time is the Panigrahan?", options: ["3:00 PM", "5:30 PM", "7:00 PM", "9:00 AM"], answer: 1 },
+      { q: "Which festivity has the dress code Pastel Colours?", options: ["Sagai", "Carnival", "Mayra", "Kalash"], answer: 1 },
+      { q: "What is the dress code for the Aashirwad Samaroh?", options: ["Ethnic", "Formals", "Pastel Colours", "Casual"], answer: 1 },
+      { q: "What is the wedding hashtag?", options: ["#jabVmetR", "#VarunWedsRadhika", "#VRforever", "#KabraRathi"], answer: 0 },
+      { q: "On which date is the Mayra?", options: ["13th December", "14th December", "12th December", "15th December"], answer: 1 },
     ],
   },
 
@@ -222,7 +231,7 @@ export const weddingData = {
 
   familyHosts: [
     { role: "Groom's Family", names: "Smt. Preeti & Shri Anand Kabra", title: "Parents of Varun" },
-    { role: "Bride's Family", names: "Smt. Priyanka ji & Shri Saurabh ji Rathi", title: "Parents of Radhika" },
+    { role: "Bride's Family", names: "Smt. Priyanka ji & Shri Sourabh ji Rathi", title: "Parents of Radhika" },
     { role: "Warmly Hosted By", names: "The Entire Kabra & Rathi Parivaar", title: "Awaiting Your Presence" },
   ],
 };

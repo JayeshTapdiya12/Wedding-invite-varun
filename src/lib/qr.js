@@ -1,6 +1,6 @@
 // Tiny dependency-free QR code encoder (byte mode, error-correction level M, versions 1-15).
-// Used by `npm run qr` to make a printable QR code for every guest's personal link.
-//   qrMatrix("https://site.com/?g=sharma-family")  ->  array of rows of booleans (true = dark)
+// Used by `npm run qr` to make a printable QR code for the website link.
+//   qrMatrix("https://site.com/?lang=hi")  ->  array of rows of booleans (true = dark)
 //   qrSvg(text, { scale, margin })                  ->  SVG markup
 
 const ECC_PER_BLOCK = [-1, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26, 30, 22, 22, 24, 24];

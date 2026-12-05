@@ -18,6 +18,16 @@ export const subscribe = (l) => {
   listeners.add(l);
   return () => listeners.delete(l);
 };
+// Per-page music: swap the track when the page changes (fades via stop/start). "" = the built-in ambience.
+export const switchMusicFile = (f) => {
+  f = f || "";
+  if (f === musicFile) return;
+  const was = on;
+  if (was) stopMusic();
+  if (fileAudio) { fileAudio.pause(); fileAudio = null; }
+  musicFile = f;
+  if (was) setTimeout(() => startMusic(2), 800);
+};
 export const getMusicOn = () => on;
 export const setMusicFile = (f) => {
   musicFile = f || "";

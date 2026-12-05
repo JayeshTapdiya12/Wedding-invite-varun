@@ -52,13 +52,6 @@ Push to GitHub, import into Vercel or Netlify (build `npm run build`, output `di
 
 All of these are driven from the data files in `src/data/`. Placeholder/sample content is marked and **must be replaced with your real details**.
 
-## Personalised guest links
-Each family gets their own link: `https://your-site/?g=sharma-family`. The hero greets them by name, and only the events they are invited to are shown (and prefilled in RSVP).
-1. Edit `src/data/guestsData.js` (slug, name, optional `nameHi`, `events`, `lang`).
-2. Run `npm run links` to write `invite-links.csv` with one link per guest, ready for WhatsApp.
-3. Privacy: guest names are bundled into the site's JavaScript. Do not put anything sensitive there.
-The three guests in that file are samples; delete them.
-
 ## Hindi / English
 The EN / हिं toggle is in the navbar. `?lang=hi` opens a link in Hindi (a guest's `lang` does the same). Translations live in `src/i18n/hi.js`. `npm run i18n` lists any English text that has no Hindi yet. The intro stays English. Please have a Hindi speaker read the translations once.
 
@@ -103,7 +96,7 @@ Custom domain (buy one and attach it in Vercel/Netlify), a hand-drawn couple ill
 - **Horizontal events scroll:** on laptops/desktops the four events slide sideways while the background tints to each festival. Phones, tablets and "reduce motion" users get the normal vertical list.
 - **Gold progress bar, self-drawing vine (wide screens) and drifting petals** (`ScrollDecor`). All switch off for "reduce motion".
 - **RSVP confirmation card:** after a successful RSVP, guests can save/share an image of their confirmation.
-- **WhatsApp / native share button** in the closing section. It shares the plain site link, never a guest's personal link.
+- **WhatsApp / native share button** in the closing section. It shares the plain site link.
 - **Wedding selfie frame** (`PhotoBooth`): guests choose a photo and a frame, then save or share. It runs fully on their phone; nothing is uploaded.
 - **Easter egg:** tap the couple's names 5 times in the hero for confetti and a message (`extrasData.easterEgg`).
 - **Free RSVP backend:** `docs/google-sheet-rsvp.gs` has step-by-step instructions to send every RSVP to a Google Sheet (and, optionally, show approved wishes on the wishes wall).
@@ -151,15 +144,11 @@ All the text for these is in **`src/data/v9Data.js`** (Hindi is already filled i
 | **Time capsule** | Guests write a note now; on 14th Dec 2027 the site shows the approved notes. | Needs the RSVP web app. After the date, type YES in column E of the "Capsule" tab for notes to show and set `capsule.readUrl`. |
 | **Thank-you page** | After the wedding the page shows a thank-you section: film link, a personal thank-you card guests can share, full-size photo downloads. | Set `thanks.filmUrl` and pick `thanks.downloads`. Preview: add `?phase=after`. |
 | **Offline mode** | The site can be added to a phone's home screen and opens without internet. | Works only on the real https site, not on localhost. Nothing to do. |
-| **QR codes** | One printable QR per guest, pointing to their personal link. | `npm run qr -- https://your-site.com` makes a `qr-codes/` folder (open `qr-sheet.html` to print). |
-| **Link-opened tracking** | Records which personal links were opened (the link name only, nothing else). | Needs the RSVP web app. See the "Opened" tab. |
-| **WhatsApp reminders** | Ready messages for 30 days, 7 days and 1 day before. | `npm run reminders -- https://your-site.com` makes `reminders.csv` with a tap-to-send link per guest. |
 
 ## Connecting songs, capsule and tracking
 Song requests, capsule notes and link-open pings go to the **same web app as the RSVP**. Re-paste the updated `docs/google-sheet-rsvp.gs` into Apps Script and publish a **new version** (Deploy -> Manage deployments -> edit -> New version). The tabs "Songs", "Capsule" and "Opened" are created automatically. Until the web app is connected, the forms honestly say "not sent" (or open WhatsApp if `rsvp.whatsappNumber` is set), and nothing is tracked.
 
 ## Privacy
-Tracking stores only the personal-link name, once per visit, and only when the link has `?g=`. Mention it if guests ask. Turn it off with `tracking: { enabled: false }`.
 
 
 ---
@@ -168,7 +157,7 @@ Tracking stores only the personal-link name, once per visit, and only when the l
 
 **Removed:** Our Story, Swipe game, Song requests, RSVP, FAQ and the Love map. (The Instagram-style Stories stay.)
 
-**Separate pages** (each has its own address): `/` home, `/celebrations`, `/gallery` (Moments to Remember carousel), `/stories`, `/wardrobe`, `/venue`, `/travel`, `/invitation`, `/family`, `/play`. Edit the list and tiles in `src/data/pagesData.js` and the page contents in `src/pages/pages.jsx`. `vercel.json` makes direct links work on Vercel. Guest links (`?g=`, `?lang=`) are kept when moving between pages. The router is a small built-in one (`src/lib/router.jsx`), so no extra package is needed.
+**Separate pages** (each has its own address): `/` home, `/celebrations`, `/gallery` (Moments to Remember carousel), `/stories`, `/wardrobe`, `/venue`, `/travel`, `/invitation`, `/family`. Edit the list and tiles in `src/data/pagesData.js` and the page contents in `src/pages/pages.jsx`. `vercel.json` makes direct links work on Vercel. Link settings (`?lang=`, `?theme=`) are kept when moving between pages. The router is a small built-in one (`src/lib/router.jsx`), so no extra package is needed.
 
 **Home:** hero, then the big animated countdown (moved up, with the wedding logo), couple photos, a 3D photo carousel, the days at a glance, and a tile for each page.
 
@@ -181,3 +170,38 @@ Tracking stores only the personal-link name, once per visit, and only when the l
 **Palette:** deep maroon / wine / parchment with antique gold. Change the colours in `src/styles/global.css` (`:root`).
 
 **Fixed:** headings used to lose the spaces between words ("TheRoadThatLedHere"). They now read correctly.
+
+## v11 — themes, live schedule, responsive pass
+
+- **Theme switcher**: palette button in the top bar (and in the mobile menu). Five themes: Royal Maroon & Gold (default), Rose & Champagne, Peacock Blue & Gold, Saffron & Marigold, Blush & Burgundy. The choice is remembered; `?theme=peacock` previews one. Colours live in `src/styles/themes.css` (one block per theme) and `src/data/themes.js` (picker list).
+- **Countdown** rebuilt with steady lining numerals (no overlapping digits) on rings that fit every width.
+- **Live schedule**: on the wedding days a bar on the Celebrations page shows "Happening now / Up next", driven by each event's `startISO` and `durationMin`. Test with `?now=2026-12-14T17:40`.
+- **Event photos**: two photos under each festival (`eventPhotos` in `src/data/eventsData.js`).
+- **Invitation** opens like an envelope first (skipped when the guest prefers reduced motion).
+- **Album**: shows a QR code once `album.url` is set in `weddingData.js`.
+- **Music per page**: `weddingData.music.routes`; put files in `/public/music` and fill in a path. Empty = default music.
+- **Share on WhatsApp** also on the Family page.
+- Mobile menu has a larger Hindi/English button and the theme list.
+- Checked at 360, 414, 768, 820 and 1280 wide: no sideways scrolling on any page.
+
+## v11.2 — rose palette live, lighter animations, Hindi everywhere
+- **Palette**: Dusty Rose & Champagne is now the default (`src/styles/palette.css` maps colours to sections: champagne hero, blush story and film sections, rose-mauve celebrations, rosewood footer). The other four themes stay in the palette button.
+- **Celebration cards**: couple photos removed. The invitation's own artwork stays; set `showEventArt = false` in `src/data/eventsData.js` for a text-only timeline.
+- **"Everything You Need"** tiles use Unsplash photos (links in `src/data/pagesData.js`; if one fails to load the tile shows a plain rose panel).
+- **Speed**: no scroll-linked animation any more (couple portraits and photo grid play once when they appear), no particle canvases on phones, one light scroll listener for the progress bar, lazy image loading.
+- **Hindi**: dates and times follow the language by rule; headings, labels and screen-reader texts are translated.
+- **Name**: "Sourabh" everywhere. (The printed invitation images still show the old spelling; replace those images if needed.)
+- **Removed**: personal guest links (`?g=`), the guest list file, link-opened tracking, the links and reminders scripts. `npm run qr -- URL` now makes one QR code for the site.
+
+## v11.3 — Play & Share removed
+The Play & Share page and everything on it (quiz, selfie frame, shared album and QR, time capsule, table finder, live-stream page, thank-you page, wishes wall, voice note) are gone from the site and the code.
+
+## v11.4 — One theme, cleaner pages
+- **One palette only**: Rose & Champagne (dusty rose #B5646F, deep plum #3E1F2E, champagne #F3E6D3, rose gold #C98F7E). The theme switcher is gone.
+- **Share button removed** (WhatsApp share and share card).
+- **Moments Together** is back to the original pinned scroll sequence; each photo is shown whole, never cropped on any side.
+- **Language**: English mode shows English only, Hindi mode shows Hindi only (day headings "Shubharambh" / "Mangal Parinay", Family page, hero subtitles). The "Gaṇeśa" blessing stays in Devanagari in both.
+- **Family page**: names in English transliteration when English is selected. Please proofread spellings in `src/data/invitationData.js` (`namesEn`).
+- **Who to Call** removed.
+- **Music**: `public/music/wedding-song.mp3`.
+- **Photos**: The Exotica photo (`public/photos/exotica.jpg`, 680x453, replace with a larger one for sharper results) on the Venue page and the Wedding Dinner card.

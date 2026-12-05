@@ -9,7 +9,8 @@ export default function Particles({ petals = 14, dust = 26, className = "" }) {
   const ref = useRef(null);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // No particles on phones, tablets or with reduced motion: keeps scrolling smooth and saves battery
+    if (window.matchMedia("(prefers-reduced-motion: reduce), (max-width: 820px), (pointer: coarse)").matches) return;
     const canvas = ref.current;
     const ctx = canvas.getContext("2d");
     const dpr = Math.min(window.devicePixelRatio || 1, 2);

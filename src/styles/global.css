@@ -3,23 +3,9 @@
    ========================================================= */
 :root {
   /* Royal maroon palette. Dark sections use the wine shades, light sections the parchment shades. */
-  --ivory: #FAF6F0;          /* parchment */
-  --gold: #C5A059;           /* muted antique gold */
-  --rose: #B98279;
   --sage: #89977F;
-  --forest: #4A0E17;         /* deep maroon (headings, buttons). Name kept so every section follows the palette */
   /* Secondary */
-  --blush: #F0DDD8;
-  --sand: #F2EAE1;          /* warm beige */
-  --white: #FFFCF8;
-  --charcoal: #2C2224;
   /* Derived */
-  --gold-deep: #85652A;      /* AA contrast on light backgrounds */
-  --forest-deep: #2B090D;    /* oxblood, dark sections */
-  --maroon-hero: #3D0C11;
-  --maroon-hero-2: #561C24;
-  --ink: #1A0508;            /* maroon black, footer */
-  --muted: #5F5255;
 
   --serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
   --sans: "Manrope", "DM Sans", system-ui, -apple-system, sans-serif;
@@ -79,7 +65,7 @@ section[id] { scroll-margin-top: calc(var(--nav-h) - 8px); }
 .lead { font-family: var(--serif); font-style: italic; font-size: clamp(1.25rem, 2.4vw, 1.65rem); line-height: 1.5; color: var(--muted); }
 .on-dark .h2 { color: var(--ivory); }
 .on-dark .eyebrow { color: var(--gold); }
-.on-dark .lead { color: rgba(248, 244, 236, .78); }
+.on-dark .lead { color: rgba(var(--ivory-rgb), .78); }
 
 .section-head { text-align: center; max-width: 820px; margin: 0 auto clamp(48px, 7vw, 96px); display: grid; gap: 18px; justify-items: center; }
 .section-head .divider { width: 180px; color: var(--gold); }
@@ -96,7 +82,7 @@ section[id] { scroll-margin-top: calc(var(--nav-h) - 8px); }
 .btn:hover svg { transform: translateX(4px); }
 .btn--solid { background: var(--forest); color: var(--ivory); border-color: var(--forest); }
 .btn--solid:hover { background: var(--gold); color: var(--forest-deep); border-color: var(--gold); }
-.btn--light { color: var(--ivory); border-color: rgba(214, 183, 121, .7); }
+.btn--light { color: var(--ivory); border-color: rgba(var(--gold-rgb), .7); }
 .btn--light:hover { background: var(--gold); color: var(--forest-deep); border-color: var(--gold); }
 .btn[disabled] { opacity: .6; cursor: not-allowed; }
 

@@ -2,11 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { burst } from "../../lib/confetti";
 import { sfxMessage } from "../../lib/sound";
 import { extrasData } from "../../data/extrasData";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { Camera, MapPin } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { MapPin } from "lucide-react";
 import { usePhase } from "../../hooks/usePhase";
 import { weddingData as d } from "../../data/weddingData";
-import { currentGuest } from "../../lib/guest";
 import { useLang } from "../../i18n/LangContext";
 import SplitText from "../common/SplitText";
 import Particles from "../common/Particles";
@@ -21,7 +20,6 @@ export default function Hero({ ready }) {
   const reduce = useReducedMotion();
   const { t, lang } = useLang();
   const phase = usePhase();
-  const guest = currentGuest();
 
   // Photo side: a slow cross-fading slideshow. Nothing is written on the photos.
   const photos = d.heroPhotos?.length ? d.heroPhotos : [{ src: d.heroImage, pos: "50% 40%", alt: "" }];
@@ -34,12 +32,7 @@ export default function Hero({ ready }) {
 
   const groom = lang === "hi" && d.groom.hindiName ? d.groom.hindiName : d.groom.firstName;
   const bride = lang === "hi" && d.bride.hindiName ? d.bride.hindiName : d.bride.firstName;
-  const guestName = lang === "hi" && guest?.nameHi ? guest.nameHi : guest?.name;
 
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "6%"]);
-  const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "-6%"]);
-  const fade = useTransform(scrollYProgress, [0, 0.65], [1, 0]);
 
   // hidden surprise: tap the names 5 times within a few seconds
   const taps = useRef({ n: 0, t: 0 });
@@ -60,23 +53,23 @@ export default function Hero({ ready }) {
   });
 
   return (
-    <section id="home" ref={ref} className={`hero ${ready ? "is-ready" : ""}`} aria-label="Welcome">
+    <section id="home" ref={ref} className={`hero ${ready ? "is-ready" : ""}`} aria-label={t("Welcome")}>
       <motion.div
         className="hero__photo"
         initial={{ clipPath: "inset(10% 10% 10% 10%)", opacity: 0 }}
         animate={ready ? { clipPath: "inset(0% 0% 0% 0%)", opacity: 1 } : { clipPath: "inset(10% 10% 10% 10%)", opacity: 0 }}
         transition={{ duration: 1.6, ease: EASE }}
       >
-        <motion.div className="hero__slides" style={{ y: reduce ? 0 : bgY }}>
+        <motion.div className="hero__slides">
           {photos.map((p, i) => (
             <img
               key={p.src}
               className={`hero__slide ${i === slide ? "on" : ""}`}
               src={p.src}
-              alt={i === slide ? p.alt : ""}
+              alt={i === slide ? t(p.alt) : ""}
               aria-hidden={i === slide ? undefined : true}
               style={{ objectPosition: p.pos }}
-              {...(i === 0 ? { fetchpriority: "high" } : {})}
+              {...(i === 0 ? { fetchpriority: "high" } : { loading: "lazy" })}
               decoding="async"
               onError={(e) => { e.currentTarget.style.display = "none"; }}
             />
@@ -94,8 +87,7 @@ export default function Hero({ ready }) {
         <FloralSprig className="hero__sprig hero__sprig--tl" />
         <FloralSprig className="hero__sprig hero__sprig--br" />
         <Particles petals={8} dust={22} />
-      <motion.div className="hero__content" style={reduce ? undefined : { y: contentY, opacity: fade }}>
-        {guestName && <motion.p className="hero__guest" {...rise(0.05)}>{t("Dear")} {guestName},</motion.p>}
+      <motion.div className="hero__content">
         <motion.p className="hero__bless" {...rise(0.1)}>{d.blessingQuote}</motion.p>
         <motion.p className="hero__invite" {...rise(0.25)}>{t(d.inviteMessage)}</motion.p>
 
@@ -130,11 +122,6 @@ export default function Hero({ ready }) {
             <div className="hero__after">
               <p className="hero__thanks">{t(d.phase.afterTitle)}</p>
               <p>{t(d.phase.afterText)}</p>
-              {d.album.url && (
-                <a className="btn btn--light" href={d.album.url} target="_blank" rel="noopener noreferrer">
-                  <Camera size={16} strokeWidth={1.6} aria-hidden="true" /> {t(d.album.button)}
-                </a>
-              )}
             </div>
           </motion.div>
         )}
@@ -146,7 +133,7 @@ export default function Hero({ ready }) {
         initial={{ opacity: 0 }}
         animate={ready ? { opacity: 1 } : { opacity: 0 }}
         transition={{ delay: 2.6, duration: 1 }}
-        aria-label="Scroll down"
+        aria-label={t("Scroll down")}
       >
         <span>{t("Scroll")}</span>
         <i aria-hidden="true" />
