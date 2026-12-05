@@ -32,9 +32,9 @@ function Card({ event, index, showCalendar }) {
     >
       <span className="ev__node" aria-hidden="true"><i /></span>
       {event.illustration && showEventArt && (
-        <motion.div className="ev__art" initial={reduce ? false : { clipPath: "inset(0 0 100% 0)" }} whileInView={{ clipPath: "inset(0 0 0% 0)" }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 1.3, delay: 0.15, ease: EASE }}>
+        <div className="ev__art">
           <img src={event.illustration} alt="" loading="lazy" decoding="async" />
-        </motion.div>
+        </div>
       )}
       <div className="ev__body">
         <p className="ev__time"><Clock size={15} strokeWidth={1.6} aria-hidden="true" /> {t(event.time)}</p>
