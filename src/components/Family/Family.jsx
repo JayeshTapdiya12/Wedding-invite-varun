@@ -24,14 +24,19 @@ export default function Family({ withHeading = true }) {
           ))}
         </div>
 
-        <ul className="fam__lists">
-          {welcomeLists.map((w, i) => (
-            <Reveal as="li" key={w.title} className="wl" delay={(i % 3) * 0.1} y={30}>
-              <h3 lang={lang}>{lang === "hi" ? w.title : w.english}</h3>
-              <ul lang={lang}>{(lang === "hi" ? w.names : w.namesEn).map((n) => <li key={n}>{n}</li>)}</ul>
-            </Reveal>
-          ))}
-        </ul>
+        {["groom", "bride"].map((side, si) => (
+          <div key={side} className="fam__group">
+            <p className="eyebrow fam__group-label">{t(families[si].side)}</p>
+            <ul className="fam__lists">
+              {welcomeLists.filter((w) => w.side === side).map((w, i) => (
+                <Reveal as="li" key={w.title} className="wl" delay={(i % 3) * 0.1} y={30}>
+                  <h3 lang={lang}>{lang === "hi" ? w.title : w.english}</h3>
+                  <ul lang={lang}>{(lang === "hi" ? w.names : w.namesEn).map((n) => <li key={n}>{n}</li>)}</ul>
+                </Reveal>
+              ))}
+            </ul>
+          </div>
+        ))}
 
       </div>
     </section>

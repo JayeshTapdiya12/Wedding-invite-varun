@@ -5,7 +5,9 @@
 .fam__rule { width: 130px; color: var(--gold); }
 .fam p:not(.eyebrow) { max-width: 36ch; color: var(--muted); }
 
-.fam__lists { display: grid; gap: 18px; max-width: 1080px; margin: clamp(40px, 6vw, 72px) auto 0; }
+.fam__group { max-width: 1080px; margin: clamp(40px, 6vw, 72px) auto 0; }
+.fam__group-label { text-align: center; margin-bottom: 18px; }
+.fam__lists { display: grid; gap: 18px; max-width: 1080px; margin: 0 auto; }
 .wl { padding: 24px 26px; background: var(--sand); border-top: 2px solid var(--gold); }
 .wl h3 { font-family: var(--deva); font-weight: 600; font-size: 1.35rem; color: var(--forest); }
 .wl__en { margin-bottom: 10px; font-size: .7rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-deep); }

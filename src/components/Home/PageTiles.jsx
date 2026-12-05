@@ -3,6 +3,7 @@ import { useLang } from "../../i18n/LangContext";
 import { Link } from "../../lib/router";
 import SectionHeading from "../common/SectionHeading";
 import Reveal from "../common/Reveal";
+import TileArt from "./TileArt";
 import "./Home.css";
 
 // A photo tile for every page of the site.
@@ -16,7 +17,23 @@ export default function PageTiles() {
           {pagesData.map((p, i) => (
             <Reveal as="li" key={p.path} delay={(i % 3) * 0.08} y={40}>
               <Link to={p.path} className="tile">
-                <img src={p.photo} alt="" loading="lazy" decoding="async" style={{ objectPosition: p.pos }} onError={(e) => { e.currentTarget.style.display = "none"; }} />
+                <TileArt slug={p.path.slice(1)} />
+                <img
+                  src={`/tiles/${p.path.slice(1)}.jpg`}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  style={{ objectPosition: p.pos }}
+                  onError={(e) => {
+                    const image = e.currentTarget;
+                    if (p.photo && image.dataset.fallback !== "true") {
+                      image.dataset.fallback = "true";
+                      image.src = p.photo;
+                    } else {
+                      image.style.display = "none";
+                    }
+                  }}
+                />
                 <span className="tile__shade" aria-hidden="true" />
                 <span className="tile__txt"><strong>{t(p.label)}</strong><small>{t(p.blurb)}</small></span>
               </Link>

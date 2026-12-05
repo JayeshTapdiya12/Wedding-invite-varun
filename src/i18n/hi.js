@@ -488,6 +488,8 @@ export const hi = {
   "At the Threshold of Forever": "उम्र भर के द्वार पर",
   "At the auspicious hour the baraat arrives at The Exotica with music and celebration, and is welcomed with the toran.": "शुभ बेला में बारात गाजे-बाजे के साथ द एक्सॉटिका पहुँचती है और तोरण से उसका स्वागत होता है।",
   "Awaiting your presence": "आपकी प्रतीक्षा में",
+  "With humble regards": "विनीत",
+  "Filled with joy": "उल्लासित",
   "Black": "काला",
   "Blush": "गुलाबी",
   "Bride's Family": "वधू पक्ष",
