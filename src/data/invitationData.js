@@ -13,17 +13,17 @@ export const invitationHeading = {
 
 // Pages of public/documents/Varun-Radhika-Invitation.pdf, as pictures in public/invitation
 export const invitationPages = [
-  { src: "/invitation/page-01.jpg", label: "The invitation" },
-  { src: "/invitation/page-02.jpg", label: "Mangal Parinay" },
-  { src: "/invitation/page-03.jpg", label: "13th December: Shubharambh" },
-  { src: "/invitation/page-04.jpg", label: "13th December: Carnival" },
-  { src: "/invitation/page-05.jpg", label: "13th December: Sagai" },
-  { src: "/invitation/page-06.jpg", label: "13th December: Aashirwad Samaroh" },
-  { src: "/invitation/page-07.jpg", label: "14th December: Mayra" },
-  { src: "/invitation/page-08.jpg", label: "14th December: Mangal Parinay" },
-  { src: "/invitation/page-09.jpg", label: "The venue" },
-  { src: "/invitation/page-10.jpg", label: "With our families" },
-  { src: "/invitation/page-11.jpg", label: "Contacts" },
+  { src: "https://res.cloudinary.com/dwsv6ggaa/image/upload/v1796470983/page-01_zuihnq.jpg", label: "The invitation" },
+  { src: "https://res.cloudinary.com/dwsv6ggaa/image/upload/v1796470983/page-02_dqos36.jpg", label: "Mangal Parinay" },
+  { src: "https://res.cloudinary.com/dwsv6ggaa/image/upload/v1796470983/page-03_tloabw.jpg", label: "13th December: Shubharambh" },
+  { src: "https://res.cloudinary.com/dwsv6ggaa/image/upload/v1796470984/page-04_lzeoyd.jpg", label: "13th December: Carnival" },
+  { src: "https://res.cloudinary.com/dwsv6ggaa/image/upload/v1796470984/page-05_wpjbnd.jpg", label: "13th December: Sagai" },
+  { src: "https://res.cloudinary.com/dwsv6ggaa/image/upload/v1796470984/page-06_nne1la.jpg", label: "13th December: Aashirwad Samaroh" },
+  { src: "https://res.cloudinary.com/dwsv6ggaa/image/upload/v1796470984/page-07_b89683.jpg", label: "14th December: Mayra" },
+  { src: "https://res.cloudinary.com/dwsv6ggaa/image/upload/v1796470986/page-08_e9yysh.jpg", label: "14th December: Mangal Parinay" },
+  { src: "https://res.cloudinary.com/dwsv6ggaa/image/upload/v1796470987/page-09_y0r99c.jpg", label: "The venue" },
+  { src: "https://res.cloudinary.com/dwsv6ggaa/image/upload/v1796470987/page-10_dztiut.jpg", label: "With our families" },
+  { src: "https://res.cloudinary.com/dwsv6ggaa/image/upload/v1796470987/page-11_bw1zkr.jpg", label: "Contacts" },
 ];
 export const invitationPdf = "/documents/Varun-Radhika-Invitation.pdf";
 

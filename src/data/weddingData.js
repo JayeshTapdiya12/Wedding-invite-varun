@@ -37,14 +37,14 @@ export const weddingData = {
 
   // ---------- Hero photograph ----------
   // Replace with your own: put a landscape photo at /public/photos/hero.jpg and use "/photos/hero.jpg"
-  heroImage: "/photos/neer3964.jpg",
+  heroImage: "https://res.cloudinary.com/dwsv6ggaa/image/upload/v1796471006/neer3964_mvbvhc.jpg",
   // The first screen shows these as a slow cross-fading slideshow, with NO text on the photos.
   // `pos` is where the photo is anchored when it is cropped (x% y%): keep the couple in view.
   heroPhotos: [
-    { src: "/photos/neer3964.jpg", pos: "58% 50%", alt: "Varun and Radhika framed by a carved stone arch" },
-    { src: "/photos/neer3911.jpg", pos: "50% 38%", alt: "Varun and Radhika by the river" },
-    { src: "/photos/dsc00485.jpg", pos: "56% 50%", alt: "Varun and Radhika beside a painted elephant mural" },
-    { src: "/photos/neer4543.jpg", pos: "52% 62%", alt: "Varun and Radhika walking hand in hand on the hills" },
+    { src: "https://res.cloudinary.com/dwsv6ggaa/image/upload/v1796471006/neer3964_mvbvhc.jpg", pos: "58% 50%", alt: "Varun and Radhika framed by a carved stone arch" },
+    { src: "https://res.cloudinary.com/dwsv6ggaa/image/upload/v1796471005/neer3911_ukwoe0.jpg", pos: "50% 38%", alt: "Varun and Radhika by the river" },
+    { src: "https://res.cloudinary.com/dwsv6ggaa/image/upload/v1796471003/dsc00485_fc2vxn.jpg", pos: "56% 50%", alt: "Varun and Radhika beside a painted elephant mural" },
+    { src: "https://res.cloudinary.com/dwsv6ggaa/image/upload/v1796471011/neer4543_meqhxs.jpg", pos: "52% 62%", alt: "Varun and Radhika walking hand in hand on the hills" },
   ],
 
   // ---------- Gen-Z opening: tap-to-play -> group chat -> "WE'RE GETTING MARRIED" slam -> title card ----------
@@ -93,7 +93,7 @@ export const weddingData = {
       kind: "Cinematic Teaser",
       type: "file",
       src: "/videos/teaser.mp4",
-      poster: "/photos/neer4909.jpg",
+      poster: "https://res.cloudinary.com/dwsv6ggaa/image/upload/v1796471016/neer4909_wrmrui.jpg",
     },
     {
       id: "prewedding",
@@ -101,7 +101,7 @@ export const weddingData = {
       kind: "The Shoot",
       type: "youtube",
       youtubeId: "",
-      poster: "/photos/neer4543.jpg",
+      poster: "https://res.cloudinary.com/dwsv6ggaa/image/upload/v1796471011/neer4543_meqhxs.jpg",
     },
     {
       id: "family",
@@ -109,7 +109,7 @@ export const weddingData = {
       kind: "From The Families",
       type: "file",
       src: "/videos/family.mp4",
-      poster: "/photos/neer4319.jpg",
+      poster: "https://res.cloudinary.com/dwsv6ggaa/image/upload/v1796471008/neer4319_tuoqbh.jpg",
     },
   ],
 
@@ -119,7 +119,7 @@ export const weddingData = {
     heading: "Find Your Way to Our Celebration",
     name: "The Exotica",
     address: "Mangliya Sadak, Bypass Road, Indore, Madhya Pradesh 453771",
-    image: "/photos/exotica.jpg",
+    image: "https://res.cloudinary.com/dwsv6ggaa/image/upload/v1796471005/exotica_ymuuzg.jpg",
     // Search text for the embedded map and Get Directions. Replace with the exact venue name/address,
     // or paste a full Google Maps embed URL into mapEmbedUrl / a share link into directionsUrl.
     mapQuery: "The Exotica, Indore",

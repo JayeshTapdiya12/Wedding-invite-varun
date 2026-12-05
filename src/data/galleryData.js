@@ -9,7 +9,32 @@ export const galleryHeading = {
 
 export const galleryCategories = ["All Moments", "Cinema Date", "Windmill Hills", "Picnic & Night", "Heritage Doors", "Riverside & Temples"];
 
-const ph = (name) => ({ src: `/photos/${name}.jpg`, thumb: `/photos/thumb/${name}.jpg` });
+const cloudinaryBase = "https://res.cloudinary.com/dwsv6ggaa/image/upload";
+const photos = {
+  neer3964: "v1796471006/neer3964_mvbvhc.jpg",
+  neer4441: "v1796471009/neer4441_wqpgtk.jpg",
+  dsc00400: "v1796471002/dsc00400_si5ywb.jpg",
+  neer4543: "v1796471011/neer4543_meqhxs.jpg",
+  neer3911: "v1796471005/neer3911_ukwoe0.jpg",
+  neer4463: "v1796471010/neer4463_cy5q02.jpg",
+  neer4747: "v1796471014/neer4747_i15icr.jpg",
+  dsc00485: "v1796471003/dsc00485_fc2vxn.jpg",
+  neer4605: "v1796471012/neer4605_onlsv9.jpg",
+  neer4201: "v1796471008/neer4201_kfsasf.jpg",
+  neer4761: "v1796471016/neer4761_jhg1vn.jpg",
+  neer4319: "v1796471008/neer4319_tuoqbh.jpg",
+  dsc00491: "v1796471003/dsc00491_regisw.jpg",
+  neer4643: "v1796471013/neer4643_sjcnav.jpg",
+  neer4018: "v1796471006/neer4018_zcgrlt.jpg",
+  neer4909: "v1796471016/neer4909_wrmrui.jpg",
+  neer4142: "v1796471007/neer4142_b05evj.jpg",
+  neer4408: "v1796471009/neer4408_jk7e42.jpg",
+  neer4912: "v1796471017/neer4912_yur7oj.jpg",
+};
+const ph = (name) => ({
+  src: `${cloudinaryBase}/${photos[name]}`,
+  thumb: `${cloudinaryBase}/f_auto,q_auto,w_600/${photos[name]}`,
+});
 
 export const galleryData = [
   { id: 1, category: "Riverside & Temples", ratio: 1.5, ...ph("neer3964"), caption: "A promise for every tomorrow" },

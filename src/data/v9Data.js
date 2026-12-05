@@ -16,7 +16,7 @@ export const v9Data = {
   // Put a short muted clip (10-20 seconds, under 8 MB) in /public/videos and set src: "/videos/teaser-loop.mp4".
   teaser: {
     src: "",
-    poster: "/photos/neer3964.jpg",
+    poster: "https://res.cloudinary.com/dwsv6ggaa/image/upload/v1796471006/neer3964_mvbvhc.jpg",
     eyebrow: "A Little Preview",
     caption: "Ten seconds of us. The full story is below.",
   },

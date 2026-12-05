@@ -8,8 +8,8 @@ export const extrasData = {
     eyebrow: "Two Hearts, One Story",
     heading: "Varun & Radhika",
     line: "Two families, one celebration.",
-    groomPhoto: "/photos/dsc00400.jpg",
-    bridePhoto: "/photos/neer4605.jpg",
+    groomPhoto: "https://res.cloudinary.com/dwsv6ggaa/image/upload/v1796471002/dsc00400_si5ywb.jpg",
+    bridePhoto: "https://res.cloudinary.com/dwsv6ggaa/image/upload/v1796471012/neer4605_onlsv9.jpg",
     groomCaption: "Our beginning",
     brideCaption: "Our forever",
   },
@@ -18,10 +18,10 @@ export const extrasData = {
   stack: {
     eyebrow: "Moments Together",
     photos: [
-      { src: "/photos/neer4543.jpg", caption: "Where it all began" },
-      { src: "/photos/neer4761.jpg", caption: "Every road, together" },
-      { src: "/photos/neer4909.jpg", caption: "The yes" },
-      { src: "/photos/neer4912.jpg", caption: "And now, forever" },
+      { src: "https://res.cloudinary.com/dwsv6ggaa/image/upload/v1796471011/neer4543_meqhxs.jpg", caption: "Where it all began" },
+      { src: "https://res.cloudinary.com/dwsv6ggaa/image/upload/v1796471016/neer4761_jhg1vn.jpg", caption: "Every road, together" },
+      { src: "https://res.cloudinary.com/dwsv6ggaa/image/upload/v1796471016/neer4909_wrmrui.jpg", caption: "The yes" },
+      { src: "https://res.cloudinary.com/dwsv6ggaa/image/upload/v1796471017/neer4912_yur7oj.jpg", caption: "And now, forever" },
     ],
   },
 
