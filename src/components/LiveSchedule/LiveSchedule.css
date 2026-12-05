@@ -1,0 +1,7 @@
+.live { position: sticky; top: calc(var(--nav-h) + 8px); z-index: 20; margin: 0 auto 28px; max-width: 640px; padding: 14px 20px; border-radius: 18px; background: var(--forest); color: var(--ivory); border: 1px solid rgba(var(--gold-rgb), .6); box-shadow: 0 14px 34px rgba(var(--ink-rgb), .3); display: grid; gap: 6px; text-align: center; }
+.live p { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; font-size: .98rem; }
+.live__tag { font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+.live__now svg { color: #ff8b8b; animation: livePulse 1.4s ease-in-out infinite; }
+.live__now strong { font-family: var(--serif); font-size: 1.35rem; font-weight: 500; }
+@keyframes livePulse { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .live__now svg { animation: none; } }
